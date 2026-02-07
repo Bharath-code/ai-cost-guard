@@ -9,10 +9,18 @@ Open-source TypeScript guardrails for AI applications. It helps you:
 
 This is an open-core project idea with strong monetization potential: teams need spend control and policy enforcement as AI usage grows.
 
-Start here for docs:
-- User walkthrough: [`docs/USER_GUIDE.md`](./docs/USER_GUIDE.md)
-- Sales one-pager: [`docs/SALES_ONEPAGER.md`](./docs/SALES_ONEPAGER.md)
-- Hosted stack + deploy guide: [`docs/HOSTED_STACK.md`](./docs/HOSTED_STACK.md)
+## Documentation
+
+| Doc | Description |
+|-----|--------------|
+| [**Install**](./docs/INSTALL.md) | Install from npm or local source, requirements, local dev, troubleshooting |
+| [**Deploy**](./docs/DEPLOY.md) | Deploy backend + dashboard (Docker, Docker Compose, Kubernetes, env vars) |
+| [User guide](./docs/USER_GUIDE.md) | Step-by-step setup, tenant quotas, alerts, ROI, production checklist |
+| [Hosted stack](./docs/HOSTED_STACK.md) | Backend API, event ingestion, CI, production baseline |
+| [Sales one-pager](./docs/SALES_ONEPAGER.md) | Value proposition and positioning |
+| [**Market & GTM**](./docs/MARKET_AND_GTM.md) | Market feasibility, revenue methods, GTM, cost to run, quick intro, traction |
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) · [CHANGELOG.md](./CHANGELOG.md)
 
 ## Why this solves a real problem
 
@@ -28,6 +36,8 @@ Most teams shipping LLM features hit the same pain quickly:
 ```bash
 npm install ai-cost-guard
 ```
+
+Full install options (npm, local path, provider SDKs) and local dev: [docs/INSTALL.md](./docs/INSTALL.md).
 
 ## Quick start
 
@@ -243,6 +253,12 @@ npm run dashboard
 ```
 
 Open [http://localhost:3000](http://localhost:3000), set API URL to `http://localhost:8787`, and use API key `dev-token`.
+
+To deploy to Docker or Kubernetes: [docs/DEPLOY.md](./docs/DEPLOY.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, PR checklist, and areas we need help (adapters, policy packs, docs).
 
 ## Roadmap
 

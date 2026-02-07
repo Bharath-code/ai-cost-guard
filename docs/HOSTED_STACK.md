@@ -4,15 +4,15 @@ This guide covers hosted backend, dashboard, CI hardening, and deployment infras
 
 ## What is included
 
-- Backend API: `/Users/bharath/Desktop/pet_tinker_projects/oss_library/apps/backend/server.ts`
-- Dashboard UI: `/Users/bharath/Desktop/pet_tinker_projects/oss_library/apps/dashboard/index.html`
-- Automated tests: `/Users/bharath/Desktop/pet_tinker_projects/oss_library/tests`
-- CI workflow: `/Users/bharath/Desktop/pet_tinker_projects/oss_library/.github/workflows/ci.yml`
+- Backend API: `apps/backend/server.ts`
+- Dashboard UI: `apps/dashboard/index.html`
+- Automated tests: `tests/`
+- CI workflow: `.github/workflows/ci.yml`
 - Container and infra templates:
-  - `/Users/bharath/Desktop/pet_tinker_projects/oss_library/apps/backend/Dockerfile`
-  - `/Users/bharath/Desktop/pet_tinker_projects/oss_library/apps/dashboard/Dockerfile`
-  - `/Users/bharath/Desktop/pet_tinker_projects/oss_library/infra/docker-compose.yml`
-  - `/Users/bharath/Desktop/pet_tinker_projects/oss_library/infra/k8s`
+  - `apps/backend/Dockerfile`
+  - `apps/dashboard/Dockerfile`
+  - `infra/docker-compose.yml`
+  - `infra/k8s/`
 
 ## Backend API endpoints
 
@@ -52,8 +52,10 @@ npm run dashboard
 
 ## Local run (Docker Compose)
 
+From the repo root:
+
 ```bash
-cd /Users/bharath/Desktop/pet_tinker_projects/oss_library/infra
+cd infra
 docker compose up --build
 ```
 
@@ -114,9 +116,9 @@ Minimum reliable setup:
 5. Add metrics + tracing + error monitoring.
 
 Template manifests are included in:
-- `/Users/bharath/Desktop/pet_tinker_projects/oss_library/infra/k8s/backend-deployment.yaml`
-- `/Users/bharath/Desktop/pet_tinker_projects/oss_library/infra/k8s/dashboard-deployment.yaml`
-- `/Users/bharath/Desktop/pet_tinker_projects/oss_library/infra/k8s/ingress.yaml`
+- `infra/k8s/backend-deployment.yaml`
+- `infra/k8s/dashboard-deployment.yaml`
+- `infra/k8s/ingress.yaml`
 
 ## Reliability notes
 
