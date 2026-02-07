@@ -1,0 +1,36 @@
+{
+  "name": "ai-cost-guard",
+  "version": "0.1.0",
+  "description": "Open-source TypeScript guardrails for AI spend and prompt safety.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "example": "npm run build && node dist/examples/basic.js",
+    "example:adapters": "npm run build && node dist/examples/adapters.js",
+    "example:monetization": "npm run build && node dist/examples/monetization.js",
+    "example:backend-ingest": "npm run build && node dist/examples/backend-ingest.js",
+    "backend": "npm run build && node dist/apps/backend/server.js",
+    "dashboard": "node apps/dashboard/serve.mjs"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "guardrails",
+    "cost-control",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

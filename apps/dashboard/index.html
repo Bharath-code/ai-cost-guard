@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ai-cost-guard Control Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise-layer" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Runtime AI Cost Governance</p>
+          <h1>Control Room</h1>
+          <p class="subtitle">
+            Unified spend safety, tenant quotas, and savings proof in one operational view.
+          </p>
+        </div>
+        <form id="query-form" class="query-panel" aria-label="Query settings">
+          <label>
+            API Base URL
+            <input id="api-base" type="url" value="http://localhost:8787" required />
+          </label>
+          <label>
+            Org ID
+            <input id="org-id" type="text" value="default" required />
+          </label>
+          <label>
+            API Key (Optional)
+            <input id="api-key" type="password" placeholder="Bearer token" />
+          </label>
+          <button type="submit">Refresh Live Data</button>
+        </form>
+      </header>
+
+      <section class="kpi-grid" aria-label="Key metrics">
+        <article class="kpi-card kpi-primary">
+          <h2>Actual Spend</h2>
+          <p id="kpi-actual" class="kpi-value">$0.00</p>
+          <p class="kpi-foot">Current tracked spend</p>
+        </article>
+        <article class="kpi-card kpi-success">
+          <h2>Prevented Spend</h2>
+          <p id="kpi-prevented" class="kpi-value">$0.00</p>
+          <p class="kpi-foot">Spend blocked by guardrails</p>
+        </article>
+        <article class="kpi-card kpi-accent">
+          <h2>Savings Rate</h2>
+          <p id="kpi-savings" class="kpi-value">0%</p>
+          <p class="kpi-foot">Prevented / baseline spend</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Blocked Calls</h2>
+          <p id="kpi-blocked" class="kpi-value">0</p>
+          <p class="kpi-foot">Policy + budget blocked</p>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Top Tenants by Prevented Spend</h3>
+            <span class="chip">Quota Health</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tenant</th>
+                  <th>Actual</th>
+                  <th>Prevented</th>
+                  <th>Savings</th>
+                </tr>
+              </thead>
+              <tbody id="tenant-rows">
+                <tr><td colspan="4" class="empty">No data yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Top Models by Prevented Spend</h3>
+            <span class="chip">Model Cost Mix</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Actual</th>
+                  <th>Prevented</th>
+                  <th>Savings</th>
+                </tr>
+              </thead>
+              <tbody id="model-rows">
+                <tr><td colspan="4" class="empty">No data yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel-grid lower-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Blocked Reasons</h3>
+            <span class="chip">Risk Signals</span>
+          </div>
+          <ul id="reasons-list" class="stack-list">
+            <li class="empty">No blocked reasons yet</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Recent Events</h3>
+            <span class="chip">Live Feed</span>
+          </div>
+          <ul id="events-list" class="event-list">
+            <li class="empty">No recent events yet</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="status-bar">
+        <p id="status-text">Waiting for first fetch...</p>
+        <p id="generated-at">-</p>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

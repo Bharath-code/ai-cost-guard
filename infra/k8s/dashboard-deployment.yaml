@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-cost-guard-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-cost-guard-dashboard
+  template:
+    metadata:
+      labels:
+        app: ai-cost-guard-dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: ghcr.io/your-org/ai-cost-guard-dashboard:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-cost-guard-dashboard
+spec:
+  selector:
+    app: ai-cost-guard-dashboard
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP

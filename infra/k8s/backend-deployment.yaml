@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-cost-guard-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-cost-guard-backend
+  template:
+    metadata:
+      labels:
+        app: ai-cost-guard-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/your-org/ai-cost-guard-backend:latest
+          ports:
+            - containerPort: 8787
+          env:
+            - name: PORT
+              value: "8787"
+            - name: AI_GUARD_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-cost-guard-secrets
+                  key: apiKey
+            - name: AI_GUARD_DATA_FILE
+              value: /data/events.json
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8787
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8787
+            initialDelaySeconds: 15
+            periodSeconds: 20
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-cost-guard-backend
+spec:
+  selector:
+    app: ai-cost-guard-backend
+  ports:
+    - port: 80
+      targetPort: 8787
+      protocol: TCP

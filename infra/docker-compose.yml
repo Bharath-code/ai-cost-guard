@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  ai-cost-guard-backend:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+    container_name: ai-cost-guard-backend
+    environment:
+      PORT: 8787
+      AI_GUARD_API_KEY: dev-token
+      AI_GUARD_DATA_FILE: /data/events.json
+      ALLOW_ORIGIN: "*"
+    ports:
+      - "8787:8787"
+    volumes:
+      - backend_data:/data
+    restart: unless-stopped
+
+  ai-cost-guard-dashboard:
+    build:
+      context: ..
+      dockerfile: apps/dashboard/Dockerfile
+    container_name: ai-cost-guard-dashboard
+    ports:
+      - "3000:80"
+    depends_on:
+      - ai-cost-guard-backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
